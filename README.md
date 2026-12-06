@@ -37,6 +37,11 @@ Evaluate whether selective context retrieval reduces token consumption and API c
 | Estimated API cost (USD) | 0.00004760 | 0.00003364 | 0.00002476 |
 | Cost reduction | 0% | 29.33% | 47.98% |
 
+![RAG Cost Comparison](images/cost_comparison.png)
+
+*Estimated API costs based on a single test query.
+Recurring RAG costs assume reuse of document embeddings.*
+
 ## Key Findings
 
 - 58.08% reduction in LLM input tokens.
