@@ -210,3 +210,40 @@ Direct query costs including initialisation remain unverified.
 - Benchmark accuracy, cost and latency across larger datasets.
 - Evaluate the reliability of automated strategy selection.
 
+
+## Datasets
+
+The experiments use documents of varying lengths and the
+MuSiQue multi-hop question answering dataset.
+
+### MuSiQue Attribution
+
+Trivedi et al. (2022).
+MuSiQue: Multi-hop Questions via Single-hop Question Composition.
+
+Source: https://github.com/StonyBrookNLP/musique
+
+Dataset licence: Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+
+### MuSiQue Dataset Download
+
+Due to its size, the MuSiQue dataset is not included
+in this repository.
+
+To reproduce the experiments:
+
+1. Visit https://github.com/StonyBrookNLP/musique
+2. Locate the Data section in the official README.
+3. Download the dataset using the provided download link.
+4. Extract the required dataset files.
+5. Create a data directory in the root of this repository.
+6. Place the required dataset files inside the data directory.
+
+The dataset is distributed under the CC BY 4.0 licence.
+
+Reference:
+Trivedi et al. (2022).
+MuSiQue: Multi-hop Questions via Single-hop Question Composition.
+
