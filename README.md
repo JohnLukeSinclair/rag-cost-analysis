@@ -90,3 +90,123 @@ John Sinclair
 BEng Computer Engineering student, University of Pretoria.
 
 [LinkedIn](https://www.linkedin.com/in/johnsinclairengineering/)
+
+## Phase 2: Query Decomposition
+
+### Research Objective
+
+Investigate whether decomposing compound queries into individual
+information requirements improves information extraction accuracy,
+and evaluate the associated computational costs.
+
+### Implemented Architectures
+
+| Architecture | Description |
+|---|---|
+| Normal | Full document processing |
+| RAG01 | Conventional retrieval using the original query |
+| RAG02 | Independent subquery decomposition and retrieval |
+
+### RAG02 Architecture
+
+RAG02 decomposes a compound query into independent information
+requirements, retrieves relevant context for each subquery using
+vector embeddings and cosine similarity, and consolidates the
+retrieved context for final LLM processing.
+
+![RAG02 Architecture](images/rag02_architecture.png)
+
+### Experimental Results
+
+The following results represent selected direct and independent
+query benchmarks.
+
+| Query Type | Architecture | Accuracy | Total Cost Reduction | Execution Cost Reduction |
+|---|---|---:|---:|---:|
+| Direct | Normal | 100% | 0% | 0% |
+| Direct | RAG01 | 100% | N/A | 93.11% |
+| Direct | RAG02 | 100% | N/A | 89.17% |
+| Independent | Normal | 100% | 0% | 0% |
+| Independent | RAG01 | 33.33% | 67.44% | 97.04% |
+| Independent | RAG02 | 100% | 47.08% | 76.68% |
+
+![Experimental Results](images/query_decomposition_results.png)
+
+Total cost includes document initialisation and query execution.
+Execution cost assumes that document embeddings are already available.
+All cost reductions are relative to full document processing.
+
+[Benchmark results CSV](results/query_decomposition_results.csv)
+
+### Key Findings
+
+- Conventional RAG achieved full accuracy at a lower execution
+  cost than RAG02 for the selected direct query.
+- Query decomposition improved accuracy from 33.33% to 100%
+  for the selected independent compound query.
+- Query decomposition introduces additional computational overhead.
+- Decomposition does not consistently improve extraction accuracy.
+- Query structure should inform retrieval strategy selection.
+
+### Proposed Architecture: Sequential Query Decomposition
+
+Sequential decomposition addresses dependent information
+requirements by using intermediate answers to formulate
+subsequent retrieval queries.
+
+![Sequential Decomposition](images/sequential_architecture.png)
+
+Status: Proposed. Implementation and validation pending.
+
+### Proposed Architecture: Adaptive RAG
+
+The proposed adaptive architecture classifies queries according
+to their information requirements and dependencies before
+selecting an appropriate retrieval strategy.
+
+| Query Classification | Retrieval Strategy |
+|---|---|
+| Direct | Conventional RAG |
+| Independent | Parallel query decomposition |
+| Dependent | Sequential query decomposition |
+| Insufficient evidence | Additional retrieval and verification |
+
+![Adaptive RAG](images/adaptive_rag_architecture.png)
+
+The objective is to dynamically balance extraction accuracy,
+computational cost and response latency.
+
+Status: Proposed. Implementation and validation pending.
+
+### Implementation
+
+The query decomposition experiment is divided into two files:
+
+- query_decomposition_test.py: Experimental execution and comparison.
+- support_functions.py: Reusable processing and retrieval functions.
+
+Run the experiment using:
+
+```bash
+python query_decomposition_test.py
+```
+
+### Research Limitations
+
+The reported results represent selected individual benchmarks
+rather than statistically representative averages.
+
+API costs are estimates based on the pricing assumptions
+used in the implementation.
+
+Direct query costs including initialisation remain unverified.
+
+### Future Research
+
+- Implement sequential query decomposition.
+- Develop a query classification mechanism.
+- Implement adaptive retrieval strategy selection.
+- Introduce evidence completeness verification.
+- Benchmark accuracy, cost and latency across larger datasets.
+- Evaluate the reliability of automated strategy selection.
+

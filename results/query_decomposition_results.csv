@@ -1,0 +1,7 @@
+query_type,architecture,accuracy_pct,total_cost_reduction_pct,execution_cost_reduction_pct
+Direct,Normal,100,0,0
+Direct,RAG01,100,,93.11
+Direct,RAG02,100,,89.17
+Independent,Normal,100,0,0
+Independent,RAG01,33.33,67.44,97.04
+Independent,RAG02,100,47.08,76.68
